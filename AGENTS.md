@@ -261,10 +261,10 @@ python3 60-apps/etzhayyim-project-maps/bulk-ingest/workers/gtfs_jp_dryrun.py \
 ```
 # 1. Apply schema
 cd 30-graph/graph-schema && pnpm db:migrate latest
-# 2. Build + push image (gtfs-realtime-bindings)
-cd 60-apps/etzhayyim-project-maps/bulk-ingest && ./deploy.sh build
+# 2. Build + push image (gtfs-realtime-bindings; defaults to VALIDATE_ONLY dry-run without --execute)
+pnpm run deploy -- build --execute
 # 3. Apply k8s manifest (still replicas=0)
-./deploy.sh apply
+pnpm run deploy -- apply --execute
 # 4a. ODPT path:
 security add-generic-password -s etzhayyim.transit -a ODPT_API_KEY -w 'XXX' -U
 kubectl -n maps-bulk-ingest set env deploy/bulk-ingest-gtfs-rt \

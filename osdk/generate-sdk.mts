@@ -1,0 +1,166 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { generateClientSdkVersionTwoPointZero } from "@osdk/generator";
+import { OntologyIrToFullMetadataConverter } from "@osdk/generator-converters.ontologyir";
+
+export const ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-itonami-maps";
+export const ONTOLOGY_API_NAME = "app-itonami-maps";
+export const ONTOLOGY_DISPLAY_NAME = "Itonami Maps Operations & Release Ontology";
+
+type OntologyIr = Parameters<typeof OntologyIrToFullMetadataConverter.getFullMetadataFromIr>[0];
+
+const osdkDir = import.meta.dirname;
+const repoRoot = resolve(osdkDir, "..");
+const writeMode = process.argv.includes("--write");
+const makerBin = join(repoRoot, "node_modules", ".bin", "maker");
+
+async function generateInto(directory: string) {
+  const ontologyPath = join(directory, "ontology.json");
+  execFileSync(
+    makerBin,
+    [
+      "--input",
+      join(osdkDir, "ontology.mts"),
+      "--output",
+      ontologyPath,
+      "--lockfile",
+      join(directory, "schema-lock.json"),
+    ],
+    { cwd: directory, stdio: "inherit" },
+  );
+
+  const rawOntologyJson = await readFile(ontologyPath, "utf8");
+  const { ontology } = JSON.parse(rawOntologyJson) as { ontology: OntologyIr };
+  const metadata = OntologyIrToFullMetadataConverter.getFullMetadataFromIr(structuredClone(ontology));
+  metadata.ontology = {
+    ...metadata.ontology,
+    rid: ONTOLOGY_RID,
+    apiName: ONTOLOGY_API_NAME,
+    displayName: ONTOLOGY_DISPLAY_NAME,
+    description:
+      "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-maps bulk-ingest deployment governance, ADR-0093 credential contracts, ADR-2608130100 Green-Cross fail-closed controls, and static release verification.",
+  };
+
+  const metadataJson = `${JSON.stringify(metadata, null, 2)}\n`;
+  const generatedDir = join(directory, "generated");
+
+  await generateClientSdkVersionTwoPointZero(
+    metadata,
+    "app-itonami-maps/1",
+    {
+      async mkdir(dirPath, options) {
+        await mkdir(dirPath, options);
+      },
+      readdir,
+      writeFile,
+    },
+    generatedDir,
+    "module",
+  );
+
+  return { ontologyPath, rawOntologyJson, metadataJson, generatedDir };
+}
+
+async function listFiles(directory: string) {
+  const entries = (await readdir(directory, { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile())
+    .map((entry) => {
+      const relDir = entry.parentPath.slice(directory.length).replace(/^\/+/, "");
+      return relDir ? join(relDir, entry.name) : entry.name;
+    })
+    .filter((rel) => rel !== "dist" && !rel.startsWith("dist/"))
+    .sort();
+  return Promise.all(entries.map(async (rel) => ({ path: rel, bytes: await readFile(join(directory, rel)) })));
+}
+
+function digestEntries(entries: Awaited<ReturnType<typeof listFiles>>): string {
+  const hash = createHash("sha256");
+  for (const { path, bytes } of entries) {
+    hash.update(`${path}\0${bytes.length}\0`).update(bytes);
+  }
+  return hash.digest("hex");
+}
+
+const workRoot = await mkdtemp(join(tmpdir(), "maps-osdk-"));
+const firstDir = join(workRoot, "first");
+const secondDir = join(workRoot, "second");
+await mkdir(firstDir, { recursive: true });
+await mkdir(secondDir, { recursive: true });
+
+try {
+  const first = await generateInto(firstDir);
+  const second = await generateInto(secondDir);
+  const firstFiles = await listFiles(first.generatedDir);
+  const secondFiles = await listFiles(second.generatedDir);
+  const firstDigest = digestEntries(firstFiles);
+  const secondDigest = digestEntries(secondFiles);
+
+  console.log(`SDK SHA-256 first  ${firstDigest}`);
+  console.log(`SDK SHA-256 second ${secondDigest}`);
+
+  if (
+    first.rawOntologyJson !== second.rawOntologyJson ||
+    first.metadataJson !== second.metadataJson ||
+    firstFiles.length !== secondFiles.length ||
+    firstFiles.some(({ path, bytes }, idx) => path !== secondFiles[idx].path || !bytes.equals(secondFiles[idx].bytes))
+  ) {
+    throw new Error("Isolated SDK outputs differ between runs");
+  }
+
+  const sdkManifestJson = `${JSON.stringify(
+    {
+      ontologyRid: ONTOLOGY_RID,
+      ontologyApiName: ONTOLOGY_API_NAME,
+      sdkSha256: firstDigest,
+      fileCount: firstFiles.length,
+      files: firstFiles.map(({ path, bytes }) => ({
+        path,
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+      })),
+    },
+    null,
+    2,
+  )}\n`;
+
+  const targetOntologyJson = join(osdkDir, "ontology.json");
+  const targetMetadataJson = join(osdkDir, "ontology-metadata.json");
+  const targetManifestJson = join(osdkDir, "sdk-manifest.json");
+  const targetGeneratedDir = join(osdkDir, "generated");
+
+  if (writeMode) {
+    await writeFile(targetOntologyJson, first.rawOntologyJson, "utf8");
+    await writeFile(targetMetadataJson, first.metadataJson, "utf8");
+    await writeFile(targetManifestJson, sdkManifestJson, "utf8");
+    await rm(targetGeneratedDir, { recursive: true, force: true });
+    await cp(first.generatedDir, targetGeneratedDir, { recursive: true });
+    console.log(
+      `Wrote ontology.json, ontology-metadata.json, sdk-manifest.json, and ${firstFiles.length} SDK files to ${targetGeneratedDir}`,
+    );
+  } else {
+    const committedOntology = await readFile(targetOntologyJson, "utf8").catch(() => undefined);
+    if (committedOntology !== first.rawOntologyJson) {
+      throw new Error("Checked-in osdk/ontology.json differs from Maker output; run pnpm run generate:sdk");
+    }
+    const committedMetadata = await readFile(targetMetadataJson, "utf8").catch(() => undefined);
+    if (committedMetadata !== first.metadataJson) {
+      throw new Error("Checked-in osdk/ontology-metadata.json differs from generated metadata; run pnpm run generate:sdk");
+    }
+    const committedManifest = await readFile(targetManifestJson, "utf8").catch(() => undefined);
+    if (committedManifest !== sdkManifestJson) {
+      throw new Error("Checked-in osdk/sdk-manifest.json differs from generated manifest; run pnpm run generate:sdk");
+    }
+    const committedFiles = await listFiles(targetGeneratedDir).catch(() => []);
+    if (
+      committedFiles.length !== firstFiles.length ||
+      firstFiles.some(({ path, bytes }, idx) => path !== committedFiles[idx].path || !bytes.equals(committedFiles[idx].bytes))
+    ) {
+      throw new Error("Checked-in osdk/generated differs from generated output; run pnpm run generate:sdk");
+    }
+    console.log(`Verified ${committedFiles.length} checked-in SDK files match byte-for-byte (${firstDigest})`);
+  }
+} finally {
+  await rm(workRoot, { recursive: true, force: true });
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@itonami/app-itonami-maps",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=22.18 <25"
+  },
+  "scripts": {
+    "compile:ontology": "maker --input osdk/ontology.mts --output osdk/ontology.json --lockfile osdk/schema-lock.json",
+    "generate:sdk": "node osdk/generate-sdk.mts --write && pnpm run build:sdk",
+    "build:sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/generated/dist osdk/generated/index.ts",
+    "check:sdk": "node osdk/generate-sdk.mts",
+    "check:types": "pnpm run build:sdk && tsc --noEmit",
+    "build:app": "pnpm --filter @itonami/maps run build",
+    "test:app": "pnpm --filter @itonami/maps run test",
+    "test:osdk": "pnpm run build:sdk && node --test osdk/osdk.test.mts bulk-ingest/deploy.test.mts",
+    "test": "pnpm run test:osdk && pnpm run test:app",
+    "check": "pnpm run check:sdk && pnpm run build:app && pnpm run check:types && pnpm run test",
+    "deploy": "node bulk-ingest/deploy.mts",
+    "osdk": "node osdk/cli.mts"
+  },
+  "dependencies": {
+    "@osdk/api": "2.95.0",
+    "@osdk/client": "2.95.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.95.0",
+    "@osdk/generator-converters.ontologyir": "2.95.0",
+    "@osdk/maker": "0.94.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}
