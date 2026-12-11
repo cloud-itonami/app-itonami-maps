@@ -23,3 +23,7 @@ dist/
 
 # nbb dependency cache -- a build artifact, not source
 .nbb/
+
+# OSDK maker temporary lockfile (isolated runs write to tmpdir)
+osdk/schema-lock.json
+osdk/generated/dist/

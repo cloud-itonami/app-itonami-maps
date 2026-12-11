@@ -40,7 +40,7 @@ location (GPS) and turn-by-turn guidance are not implemented.
 | file | source | license |
 |---|---|---|
 | `src/data/world-110m.json` (bundled) | Natural Earth 1:110m Admin 0 – Countries, `nvkelso/natural-earth-vector` @ `ca96624a56bd078437bca8184e78163e5039ad19`, input SHA-256 `6866c877…c977f` | public domain |
-| `src/data/places-50m.json` (bundled) | Natural Earth 1:50m Populated Places, same revision, input SHA-256 `da4662b7…8ee7` (`scripts/prepare-places.mjs`) | public domain |
+| `src/data/places-50m.json` (bundled) | Natural Earth 1:50m Populated Places, same revision, input SHA-256 `da4662b7…8ee7` (`scripts/prepare-places.mts`) | public domain |
 | road network download (optional) | same repository and revision, `geojson/ne_10m_roads.geojson`, SHA-256 `66a0c7b4…0248`, 50,474,096 bytes; served gzipped from Yataverse (below); converted on the device to a ~25 MB graph kept in IndexedDB | public domain |
 | 1:50m download (optional) | same repository and revision, `geojson/ne_50m_admin_0_countries.geojson`, SHA-256 `3e458fc0…7fdeb`, 3,083,490 bytes; served gzipped from Yataverse (below) | public domain |
 
@@ -65,7 +65,7 @@ gateway stored and read back the bytes, not that they are retained or replicated
 To re-mirror: download the pinned upstream file, `gzip -n -9 -c`, then
 `yataverse put`; the CID must equal the one above.
 
-`scripts/prepare-basemap.mjs <geojson>` regenerates the bundled file and refuses
+`scripts/prepare-basemap.mts <geojson>` regenerates the bundled file and refuses
 any input whose digest differs from the pin. Both files go through the same
 `compactFromGeoJSON` in `src/geo.js` (integers at 0.01° for 1:110m, 0.001° for
 1:50m). Natural Earth shows *de facto* boundaries; it is not a statement on
@@ -111,10 +111,10 @@ arm64 API 35 emulator the conversion took about 4 minutes.
 ## Build and test
 
 ```
-npm install
-npm test              # static build + node tests (geometry, search, CSP, consent, pins)
-npm run build:desktop # native desktop executable, no bundle
-npm run build:android # arm64 APK (JDK 21, Android SDK 37, NDK 27.0.12077973)
+pnpm install
+pnpm test              # static build + node tests (geometry, search, CSP, consent, pins)
+pnpm run build:desktop # native desktop executable, no bundle
+pnpm run build:android # arm64 APK (JDK 21, Android SDK 37, NDK 27.0.12077973)
 ```
 
 `dist/release.json` lists the SHA-256 of every shipped file. A manifest detects

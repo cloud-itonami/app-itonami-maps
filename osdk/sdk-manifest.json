@@ -1,0 +1,84 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-maps",
+  "ontologyApiName": "app-itonami-maps",
+  "sdkSha256": "cb50cae981adae27fd80c62c0229090e9e8a36d4994f12703c50c7ebec3c6dca",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "OntologyMetadata.ts",
+      "sha256": "330eb5c96c84d16c0dfba7c5a5db9a19a155405fc981b897c219db0e8d8688b0"
+    },
+    {
+      "path": "index.ts",
+      "sha256": "5c185edcab778474f30c55852ec84a0c096369f1f37e1c70f7135c9808526d73"
+    },
+    {
+      "path": "ontology/actions.ts",
+      "sha256": "f7a8a6153b53b9dc714d5067e674981088b5b0bd96c4223fef92e3160118eddb"
+    },
+    {
+      "path": "ontology/actions/planApplyRollout.ts",
+      "sha256": "e0e2e006cb9a09b402a827d2b3195deae6b688ca2bd5c6a8ac58f3560ba32386"
+    },
+    {
+      "path": "ontology/actions/planBuildPush.ts",
+      "sha256": "d7ddbc02e91df9fb652bc2f0136c09b5304f989279b3c415e1b40d24a095e849"
+    },
+    {
+      "path": "ontology/actions/planDeploy.ts",
+      "sha256": "f960f5e00b47039b3d5904151c5e1e5bbe09b4b201efc3112ea2ffaa38a11e17"
+    },
+    {
+      "path": "ontology/actions/planSecretsSync.ts",
+      "sha256": "8785731ee299ebbfabd39c562ffcc7eed4dce33da33d1757f7c75a17c6187249"
+    },
+    {
+      "path": "ontology/actions/planTeardown.ts",
+      "sha256": "bf0ef68f15bf9814f1adeffd548c8af38f610f9373459d21aa41b68985ae4423"
+    },
+    {
+      "path": "ontology/actions/planTriggerDumper.ts",
+      "sha256": "a40469b6a3e51d31ebe370de1261a0ad918551a4207602aab3d735e6583d432d"
+    },
+    {
+      "path": "ontology/actions/recordStaticBuildVerification.ts",
+      "sha256": "5a6452b14be816182b878c94c5e4dd29ecabece4205251282e54ae28aa1b325f"
+    },
+    {
+      "path": "ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/interfaces.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/objects.ts",
+      "sha256": "bab87b2e1fceb27a0fa25170ba473501be81242647127415f8c4b5f7ae799c4b"
+    },
+    {
+      "path": "ontology/objects/MapsBulkIngestDumper.ts",
+      "sha256": "dda510af2ebe66e6bbb3344100a3ba31d98bddb4adc9118c674eac70ab198eb6"
+    },
+    {
+      "path": "ontology/objects/MapsCredentialContract.ts",
+      "sha256": "fd4050d2cef5d395361d8a720c0958fd3f2656f3ba24320b12eae7ab754aabdb"
+    },
+    {
+      "path": "ontology/objects/MapsDataSourcePin.ts",
+      "sha256": "f67f5d97b084d92b18bf2a7ba085b86e27902f18ff121ef498a9db514510c4a6"
+    },
+    {
+      "path": "ontology/objects/MapsDeployOperation.ts",
+      "sha256": "74cb5416804daed1db1618bea74c232d4c48e803d073b74c5f4a6d54c9779abc"
+    },
+    {
+      "path": "ontology/objects/MapsStaticReleaseArtifact.ts",
+      "sha256": "0e36c6512ab78b6a4037fab3bee90f3800fe29f68162c735704d590e19f61454"
+    },
+    {
+      "path": "ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

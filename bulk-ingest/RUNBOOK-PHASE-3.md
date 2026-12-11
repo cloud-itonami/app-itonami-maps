@@ -141,8 +141,8 @@ psql "$DATABASE_URL" -c "\dm mv_maps_*"
 |---|---|---|---|
 | 1 | `pnpm db:migrate latest` (Phase 2 + Phase 3 schema) | 2 min | bringing either dumper online |
 | 2 | Publish `index.json` for gtfs-jp (use the 4 verified URLs above as a starter) | 10 min | gtfs-jp dumper |
-| 3 | Build + push `ghcr.io/etzhayyim/maps-bulk-ingest:1.2.0` (`./deploy.sh build`) | 5 min | both dumpers |
-| 4 | `./deploy.sh apply` + scale gtfs-jp `--replicas=1` | 2 min | Phase 2 live |
+| 3 | Build + push `ghcr.io/etzhayyim/maps-bulk-ingest:1.2.0` (`pnpm run deploy -- build --execute`) | 5 min | both dumpers |
+| 4 | `pnpm run deploy -- apply --execute` + scale gtfs-jp `--replicas=1` | 2 min | Phase 2 live |
 | 5 | ODPT account (or "no, skip") | 5 min | Phase 3 live |
 | 6 | `etzhayyim deploy` for `maps-ui-uqpel6i6` (XRPC handlers) | 5 min | XRPC reachable |
 
