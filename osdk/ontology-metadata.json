@@ -1,2714 +1,3054 @@
 {
-  "interfaceTypes": {},
-  "sharedPropertyTypes": {},
+  "actionTypes": {
+    "activate-tile-server-deployment": {
+      "apiName": "activate-tile-server-deployment",
+      "description": "Marks a tile-server deployment as active, recording the deployment timestamp and enabling tile serving.",
+      "displayName": "Activate Tile Server Deployment",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsTileServerDeployment",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cacheTtlSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CacheTtlSeconds",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deploymentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fqdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Fqdn",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "kotobaIngressPending": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "KotobaIngressPending",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runtimeTarget": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuntimeTarget",
+          "required": true,
+          "typeClasses": []
+        },
+        "tileFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TileFormat",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "workerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WorkerName",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-tile-server-deployment",
+      "status": "ACTIVE"
+    },
+    "finalize-tauri-app-build": {
+      "apiName": "finalize-tauri-app-build",
+      "description": "Marks a Tauri app build as finalized, verifying icon completeness and recording the build completion timestamp.",
+      "displayName": "Finalize Tauri App Build",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsTauriAppBuild",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "androidMinSdk": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AndroidMinSdk",
+          "required": false,
+          "typeClasses": []
+        },
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": false,
+          "typeClasses": []
+        },
+        "buildId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BuildId",
+          "required": true,
+          "typeClasses": []
+        },
+        "buildVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BuildVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "datasetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatasetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "iconSetComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IconSetComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rustToolchainVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RustToolchainVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetPlatform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetPlatform",
+          "required": true,
+          "typeClasses": []
+        },
+        "tauriVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TauriVersion",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.finalize-tauri-app-build",
+      "status": "ACTIVE"
+    },
+    "prepare-basemap-artifact": {
+      "apiName": "prepare-basemap-artifact",
+      "description": "Marks a basemap artifact as prepared and ready for offline bundling, computing and storing the SHA-256 digest.",
+      "displayName": "Prepare Basemap Artifact",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsBasemapArtifact",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": true,
+          "typeClasses": []
+        },
+        "artifactName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preparedByScript": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PreparedByScript",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceProjection": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceProjection",
+          "required": true,
+          "typeClasses": []
+        },
+        "tileSizePx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TileSizePx",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "zoomLevelMax": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ZoomLevelMax",
+          "required": false,
+          "typeClasses": []
+        },
+        "zoomLevelMin": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ZoomLevelMin",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.prepare-basemap-artifact",
+      "status": "ACTIVE"
+    },
+    "rotate-credential-contract": {
+      "apiName": "rotate-credential-contract",
+      "description": "Records a credential rotation event, updating the lastRotatedAt timestamp and resetting the rotation interval counter.",
+      "displayName": "Rotate Credential Contract",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsCredentialContract",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "credentialSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialSource",
+          "required": true,
+          "typeClasses": []
+        },
+        "dumperId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DumperId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "keychainProhibited": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "KeychainProhibited",
+          "required": false,
+          "typeClasses": []
+        },
+        "namespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Namespace",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "redactionEnforced": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RedactionEnforced",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiredKeys": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequiredKeys",
+          "required": false,
+          "typeClasses": []
+        },
+        "secretName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SecretName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.rotate-credential-contract",
+      "status": "ACTIVE"
+    },
+    "sync-place-dataset": {
+      "apiName": "sync-place-dataset",
+      "description": "Records a dataset synchronization event, updating the lastSyncedAt timestamp and verifying the digest against the pinned value.",
+      "displayName": "Sync Place Dataset",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsPlaceDataset",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "datasetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatasetId",
+          "required": true,
+          "typeClasses": []
+        },
+        "datasetName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatasetName",
+          "required": true,
+          "typeClasses": []
+        },
+        "deploymentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "digestSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DigestSha256",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "featureCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FeatureCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "filePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FilePath",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "offlineBundled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "OfflineBundled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolution": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Resolution",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sync-place-dataset",
+      "status": "ACTIVE"
+    },
+    "verify-dumper-dry-run": {
+      "apiName": "verify-dumper-dry-run",
+      "description": "Marks a bulk-ingest dumper as dry-run verified after successful validation, updating the dryRunVerified flag and recording the validation digest.",
+      "displayName": "Verify Dumper Dry Run",
+      "operations": [
+        {
+          "objectTypeApiName": "MapsBulkIngestDumper",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deploymentName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentName",
+          "required": true,
+          "typeClasses": []
+        },
+        "dumperId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DumperId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dumperName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DumperName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "imageRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ImageRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "manifestPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestPath",
+          "required": false,
+          "typeClasses": []
+        },
+        "namespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Namespace",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceFqdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceFqdn",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-dumper-dry-run",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
   "objectTypes": {
-    "MapsBulkIngestDumper": {
+    "MapsBasemapArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "tileServerDeployments",
+          "cardinality": "MANY",
+          "displayName": "tileServerDeployments",
+          "linkTypeRid": "ri.MapsBasemapArtifact.basemap-feeds-tile-server.MapsTileServerDeployment",
+          "objectTypeApiName": "MapsTileServerDeployment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "appBuilds",
+          "cardinality": "MANY",
+          "displayName": "appBuilds",
+          "linkTypeRid": "ri.MapsBasemapArtifact.build-includes-basemap.MapsTauriAppBuild",
+          "objectTypeApiName": "MapsTauriAppBuild",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
+        "aliases": [],
+        "apiName": "MapsBasemapArtifact",
+        "datasources": [],
+        "description": "A prepared basemap artifact produced by the prepare-basemap.mts build script, used as the background layer in the Tauri maps application.",
+        "displayName": "Maps Basemap Artifact",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "artifactId",
+        "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.MapsBasemapArtifact.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactName",
+            "rid": "ri.MapsBasemapArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsBasemapArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsBasemapArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsBasemapArtifact.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MapsBasemapArtifact.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsBasemapArtifact.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsBasemapArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preparedByScript": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PreparedByScript",
+            "rid": "ri.MapsBasemapArtifact.preparedByScript",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsBasemapArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceProjection": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceProjection",
+            "rid": "ri.MapsBasemapArtifact.sourceProjection",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tileSizePx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TileSizePx",
+            "rid": "ri.MapsBasemapArtifact.tileSizePx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsBasemapArtifact.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MapsBasemapArtifact.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoomLevelMax": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ZoomLevelMax",
+            "rid": "ri.MapsBasemapArtifact.zoomLevelMax",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoomLevelMin": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ZoomLevelMin",
+            "rid": "ri.MapsBasemapArtifact.zoomLevelMin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.MapsBasemapArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "artifactId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MapsBulkIngestDumper": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "credentialContracts",
+          "cardinality": "MANY",
+          "displayName": "credentialContracts",
+          "linkTypeRid": "ri.MapsBulkIngestDumper.dumper-consumes-credential.MapsCredentialContract",
+          "objectTypeApiName": "MapsCredentialContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-maps-ontology-to-repository-anchor.MapsBulkIngestDumper",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-maps-ontology-to-canonical-parent.MapsBulkIngestDumper",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
         "apiName": "MapsBulkIngestDumper",
+        "datasources": [],
+        "description": "A Python-based dumper/consumer pipeline that extracts spatial data from upstream sources and feeds it into the Itonami Maps tile-server subsystem.",
         "displayName": "Maps Bulk-Ingest Dumper",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
         "pluralDisplayName": "",
         "primaryKey": "dumperId",
-        "titleProperty": "dumperName",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
         "properties": {
-          "dumperId": {
-            "displayName": "DumperId",
-            "rid": "ri.MapsBulkIngestDumper.dumperId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsBulkIngestDumper.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "dumperName": {
-            "displayName": "DumperName",
-            "rid": "ri.MapsBulkIngestDumper.dumperName",
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsBulkIngestDumper.createdAt",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "namespace": {
-            "displayName": "Namespace",
-            "rid": "ri.MapsBulkIngestDumper.namespace",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "deploymentName": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "DeploymentName",
             "rid": "ri.MapsBulkIngestDumper.deploymentName",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dumperId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "serviceFqdn": {
-            "displayName": "ServiceFqdn",
-            "rid": "ri.MapsBulkIngestDumper.serviceFqdn",
+            "displayName": "DumperId",
+            "rid": "ri.MapsBulkIngestDumper.dumperId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dumperName": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "imageRef": {
-            "displayName": "ImageRef",
-            "rid": "ri.MapsBulkIngestDumper.imageRef",
+            "displayName": "DumperName",
+            "rid": "ri.MapsBulkIngestDumper.dumperName",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "manifestPath": {
-            "displayName": "ManifestPath",
-            "rid": "ri.MapsBulkIngestDumper.manifestPath",
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsBulkIngestDumper.egressPermitted",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ExecutionMode",
             "rid": "ri.MapsBulkIngestDumper.executionMode",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "egressDefaultOff": {
-            "displayName": "EgressDefaultOff",
-            "rid": "ri.MapsBulkIngestDumper.egressDefaultOff",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsBulkIngestDumper.governanceStatus",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "credentialSource": {
-            "displayName": "CredentialSource",
-            "rid": "ri.MapsBulkIngestDumper.credentialSource",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "imageRef": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.MapsBulkIngestDumper.dryRunVerified",
+            "displayName": "ImageRef",
+            "rid": "ri.MapsBulkIngestDumper.imageRef",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestPath": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "typeClasses": []
+            "displayName": "ManifestPath",
+            "rid": "ri.MapsBulkIngestDumper.manifestPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "namespace": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Namespace",
+            "rid": "ri.MapsBulkIngestDumper.namespace",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsBulkIngestDumper.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsBulkIngestDumper.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceFqdn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceFqdn",
+            "rid": "ri.MapsBulkIngestDumper.serviceFqdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsBulkIngestDumper.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ValidationDigest",
             "rid": "ri.MapsBulkIngestDumper.validationDigest",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.MapsBulkIngestDumper.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.MapsBulkIngestDumper.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MapsBulkIngestDumper",
-        "aliases": [],
-        "datasources": []
+        "status": "ACTIVE",
+        "titleProperty": "dumperId"
       },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": []
+      "sharedPropertyTypeMapping": {}
     },
     "MapsCredentialContract": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "dumpers",
+          "cardinality": "ONE",
+          "displayName": "dumpers",
+          "foreignKeyPropertyApiName": "dumperId",
+          "linkTypeRid": "ri.MapsBulkIngestDumper.dumper-consumes-credential.MapsCredentialContract",
+          "objectTypeApiName": "MapsBulkIngestDumper",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
+        "aliases": [],
         "apiName": "MapsCredentialContract",
+        "datasources": [],
+        "description": "A governed contract defining which secrets a subsystem may consume, enforcing redaction and prohibiting keychain storage.",
         "displayName": "Maps Credential Contract",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
         "pluralDisplayName": "",
         "primaryKey": "contractId",
-        "titleProperty": "secretName",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsCredentialContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractId": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ContractId",
             "rid": "ri.MapsCredentialContract.contractId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "secretName": {
-            "displayName": "SecretName",
-            "rid": "ri.MapsCredentialContract.secretName",
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsCredentialContract.createdAt",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "namespace": {
-            "displayName": "Namespace",
-            "rid": "ri.MapsCredentialContract.namespace",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "credentialSource": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "CredentialSource",
             "rid": "ri.MapsCredentialContract.credentialSource",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dumperId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "requiredKeys": {
-            "displayName": "RequiredKeys",
-            "rid": "ri.MapsCredentialContract.requiredKeys",
+            "displayName": "DumperId",
+            "rid": "ri.MapsCredentialContract.dumperId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "keychainProhibited": {
-            "displayName": "KeychainProhibited",
-            "rid": "ri.MapsCredentialContract.keychainProhibited",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "typeClasses": []
-          },
-          "redactionEnforced": {
-            "displayName": "RedactionEnforced",
-            "rid": "ri.MapsCredentialContract.redactionEnforced",
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsCredentialContract.egressPermitted",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "egressDefaultOff": {
-            "displayName": "EgressDefaultOff",
-            "rid": "ri.MapsCredentialContract.egressDefaultOff",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.MapsCredentialContract.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ExecutionMode",
             "rid": "ri.MapsCredentialContract.executionMode",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsCredentialContract.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "keychainProhibited": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "KeychainProhibited",
+            "rid": "ri.MapsCredentialContract.keychainProhibited",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "namespace": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Namespace",
+            "rid": "ri.MapsCredentialContract.namespace",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsCredentialContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "redactionEnforced": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RedactionEnforced",
+            "rid": "ri.MapsCredentialContract.redactionEnforced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsCredentialContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredKeys": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequiredKeys",
+            "rid": "ri.MapsCredentialContract.requiredKeys",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "secretName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SecretName",
+            "rid": "ri.MapsCredentialContract.secretName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsCredentialContract.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ValidationDigest",
             "rid": "ri.MapsCredentialContract.validationDigest",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.MapsCredentialContract.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.MapsCredentialContract.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MapsCredentialContract",
-        "aliases": [],
-        "datasources": []
+        "status": "ACTIVE",
+        "titleProperty": "contractId"
       },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MapsPlaceDataset": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
-          "linkTypeRid": "ri.MapsCredentialContract.credential-deploy-operations.MapsDeployOperation",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "deployOperations",
-          "displayName": "DeployOperations",
-          "objectTypeApiName": "MapsDeployOperation"
-        }
-      ]
-    },
-    "MapsDeployOperation": {
-      "objectType": {
-        "apiName": "MapsDeployOperation",
-        "displayName": "Maps Deploy Operation",
-        "pluralDisplayName": "",
-        "primaryKey": "operationId",
-        "titleProperty": "command",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
+          "apiName": "tileServers",
+          "cardinality": "ONE",
+          "displayName": "tileServers",
+          "foreignKeyPropertyApiName": "deploymentId",
+          "linkTypeRid": "ri.MapsTileServerDeployment.tile-server-serves-dataset.MapsPlaceDataset",
+          "objectTypeApiName": "MapsTileServerDeployment",
+          "status": "ACTIVE"
         },
-        "status": "ACTIVE",
+        {
+          "apiName": "appBuilds",
+          "cardinality": "MANY",
+          "displayName": "appBuilds",
+          "linkTypeRid": "ri.MapsPlaceDataset.dataset-bundled-in-build.MapsTauriAppBuild",
+          "objectTypeApiName": "MapsTauriAppBuild",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MapsPlaceDataset",
+        "datasources": [],
+        "description": "A geographic place dataset used by the Itonami Maps application, such as places-50m.json or world-110m.json, with digest pinning for offline integrity.",
+        "displayName": "Maps Place Dataset",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "datasetId",
         "properties": {
-          "operationId": {
-            "displayName": "OperationId",
-            "rid": "ri.MapsDeployOperation.operationId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "contractId": {
-            "displayName": "ContractId",
-            "rid": "ri.MapsDeployOperation.contractId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsPlaceDataset.canonicalTargetId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "command": {
-            "displayName": "Command",
-            "rid": "ri.MapsDeployOperation.command",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "targetDumper": {
-            "displayName": "TargetDumper",
-            "rid": "ri.MapsDeployOperation.targetDumper",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "namespace": {
-            "displayName": "Namespace",
-            "rid": "ri.MapsDeployOperation.namespace",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "imageRef": {
-            "displayName": "ImageRef",
-            "rid": "ri.MapsDeployOperation.imageRef",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.MapsDeployOperation.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "egressDefaultOff": {
-            "displayName": "EgressDefaultOff",
-            "rid": "ri.MapsDeployOperation.egressDefaultOff",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "credentialSource": {
-            "displayName": "CredentialSource",
-            "rid": "ri.MapsDeployOperation.credentialSource",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.MapsDeployOperation.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.MapsDeployOperation.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.MapsDeployOperation.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "planSummary": {
-            "displayName": "PlanSummary",
-            "rid": "ri.MapsDeployOperation.planSummary",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.MapsDeployOperation.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "typeClasses": []
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsPlaceDataset.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datasetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatasetId",
+            "rid": "ri.MapsPlaceDataset.datasetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datasetName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatasetName",
+            "rid": "ri.MapsPlaceDataset.datasetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentId",
+            "rid": "ri.MapsPlaceDataset.deploymentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "digestSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DigestSha256",
+            "rid": "ri.MapsPlaceDataset.digestSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsPlaceDataset.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MapsPlaceDataset.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "featureCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FeatureCount",
+            "rid": "ri.MapsPlaceDataset.featureCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FilePath",
+            "rid": "ri.MapsPlaceDataset.filePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsPlaceDataset.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "offlineBundled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OfflineBundled",
+            "rid": "ri.MapsPlaceDataset.offlineBundled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsPlaceDataset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsPlaceDataset.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolution": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Resolution",
+            "rid": "ri.MapsPlaceDataset.resolution",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsPlaceDataset.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MapsPlaceDataset.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MapsDeployOperation",
-        "aliases": [],
-        "datasources": []
+        "rid": "ri.MapsPlaceDataset",
+        "status": "ACTIVE",
+        "titleProperty": "datasetId"
       },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MapsTauriAppBuild": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
-          "linkTypeRid": "ri.MapsCredentialContract.credential-deploy-operations.MapsDeployOperation",
-          "status": "ACTIVE",
-          "apiName": "credentialContract",
-          "displayName": "CredentialContract",
-          "objectTypeApiName": "MapsCredentialContract",
+          "apiName": "datasets",
           "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "contractId"
-        }
-      ]
-    },
-    "MapsStaticReleaseArtifact": {
-      "objectType": {
-        "apiName": "MapsStaticReleaseArtifact",
-        "displayName": "Maps Static Release Artifact",
-        "pluralDisplayName": "",
-        "primaryKey": "releaseId",
-        "titleProperty": "appId",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
+          "displayName": "datasets",
+          "foreignKeyPropertyApiName": "datasetId",
+          "linkTypeRid": "ri.MapsPlaceDataset.dataset-bundled-in-build.MapsTauriAppBuild",
+          "objectTypeApiName": "MapsPlaceDataset",
+          "status": "ACTIVE"
         },
-        "status": "ACTIVE",
+        {
+          "apiName": "basemapArtifacts",
+          "cardinality": "ONE",
+          "displayName": "basemapArtifacts",
+          "foreignKeyPropertyApiName": "artifactId",
+          "linkTypeRid": "ri.MapsBasemapArtifact.build-includes-basemap.MapsTauriAppBuild",
+          "objectTypeApiName": "MapsBasemapArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MapsTauriAppBuild",
+        "datasources": [],
+        "description": "A build record for the Tauri v3 desktop and mobile application, tracking platform targets, icon generation, and Rust/Tauri configuration.",
+        "displayName": "Maps Tauri App Build",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "buildId",
         "properties": {
-          "releaseId": {
-            "displayName": "ReleaseId",
-            "rid": "ri.MapsStaticReleaseArtifact.releaseId",
+          "androidMinSdk": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AndroidMinSdk",
+            "rid": "ri.MapsTauriAppBuild.androidMinSdk",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "appId": {
-            "displayName": "AppId",
-            "rid": "ri.MapsStaticReleaseArtifact.appId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "artifactId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "ArtifactId",
+            "rid": "ri.MapsTauriAppBuild.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "version": {
-            "displayName": "Version",
-            "rid": "ri.MapsStaticReleaseArtifact.version",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "buildId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "BuildId",
+            "rid": "ri.MapsTauriAppBuild.buildId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "buildVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BuildVersion",
+            "rid": "ri.MapsTauriAppBuild.buildVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsTauriAppBuild.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsTauriAppBuild.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datasetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatasetId",
+            "rid": "ri.MapsTauriAppBuild.datasetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsTauriAppBuild.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MapsTauriAppBuild.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsTauriAppBuild.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "iconSetComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IconSetComplete",
+            "rid": "ri.MapsTauriAppBuild.iconSetComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsTauriAppBuild.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsTauriAppBuild.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rustToolchainVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RustToolchainVersion",
+            "rid": "ri.MapsTauriAppBuild.rustToolchainVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetPlatform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetPlatform",
+            "rid": "ri.MapsTauriAppBuild.targetPlatform",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "tauriVersion": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "TauriVersion",
-            "rid": "ri.MapsStaticReleaseArtifact.tauriVersion",
+            "rid": "ri.MapsTauriAppBuild.tauriVersion",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "pinnedFileCount": {
-            "displayName": "PinnedFileCount",
-            "rid": "ri.MapsStaticReleaseArtifact.pinnedFileCount",
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsTauriAppBuild.updatedAt",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "runtimePinSha256": {
-            "displayName": "RuntimePinSha256",
-            "rid": "ri.MapsStaticReleaseArtifact.runtimePinSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "releaseManifestSha256": {
-            "displayName": "ReleaseManifestSha256",
-            "rid": "ri.MapsStaticReleaseArtifact.releaseManifestSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "cspDerived": {
-            "displayName": "CspDerived",
-            "rid": "ri.MapsStaticReleaseArtifact.cspDerived",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.MapsStaticReleaseArtifact.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "egressDefaultOff": {
-            "displayName": "EgressDefaultOff",
-            "rid": "ri.MapsStaticReleaseArtifact.egressDefaultOff",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "credentialSource": {
-            "displayName": "CredentialSource",
-            "rid": "ri.MapsStaticReleaseArtifact.credentialSource",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.MapsStaticReleaseArtifact.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ValidationDigest",
-            "rid": "ri.MapsStaticReleaseArtifact.validationDigest",
+            "rid": "ri.MapsTauriAppBuild.validationDigest",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.MapsStaticReleaseArtifact.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.MapsStaticReleaseArtifact.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MapsStaticReleaseArtifact",
-        "aliases": [],
-        "datasources": []
+        "rid": "ri.MapsTauriAppBuild",
+        "status": "ACTIVE",
+        "titleProperty": "buildId"
       },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MapsTileServerDeployment": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
-          "linkTypeRid": "ri.MapsStaticReleaseArtifact.release-data-source-pins.MapsDataSourcePin",
-          "status": "ACTIVE",
+          "apiName": "servedDatasets",
           "cardinality": "MANY",
-          "apiName": "dataSourcePins",
-          "displayName": "DataSourcePins",
-          "objectTypeApiName": "MapsDataSourcePin"
-        }
-      ]
-    },
-    "MapsDataSourcePin": {
-      "objectType": {
-        "apiName": "MapsDataSourcePin",
-        "displayName": "Maps Data Source Pin",
-        "pluralDisplayName": "",
-        "primaryKey": "pinId",
-        "titleProperty": "operationName",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
+          "displayName": "servedDatasets",
+          "linkTypeRid": "ri.MapsTileServerDeployment.tile-server-serves-dataset.MapsPlaceDataset",
+          "objectTypeApiName": "MapsPlaceDataset",
+          "status": "ACTIVE"
         },
-        "status": "ACTIVE",
+        {
+          "apiName": "basemapArtifacts",
+          "cardinality": "ONE",
+          "displayName": "basemapArtifacts",
+          "foreignKeyPropertyApiName": "artifactId",
+          "linkTypeRid": "ri.MapsBasemapArtifact.basemap-feeds-tile-server.MapsTileServerDeployment",
+          "objectTypeApiName": "MapsBasemapArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MapsTileServerDeployment",
+        "datasources": [],
+        "description": "A Cloudflare Worker deployment serving map tiles from the maps-tile-server subsystem, migrated to ClojureScript per ADR-2606290000.",
+        "displayName": "Maps Tile Server Deployment",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "deploymentId",
         "properties": {
-          "pinId": {
-            "displayName": "PinId",
-            "rid": "ri.MapsDataSourcePin.pinId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "artifactId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "releaseId": {
-            "displayName": "ReleaseId",
-            "rid": "ri.MapsDataSourcePin.releaseId",
+            "displayName": "ArtifactId",
+            "rid": "ri.MapsTileServerDeployment.artifactId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "operationName": {
-            "displayName": "OperationName",
-            "rid": "ri.MapsDataSourcePin.operationName",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "capability": {
-            "displayName": "Capability",
-            "rid": "ri.MapsDataSourcePin.capability",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "service": {
-            "displayName": "Service",
-            "rid": "ri.MapsDataSourcePin.service",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "endpointOrigin": {
-            "displayName": "EndpointOrigin",
-            "rid": "ri.MapsDataSourcePin.endpointOrigin",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "endpointPath": {
-            "displayName": "EndpointPath",
-            "rid": "ri.MapsDataSourcePin.endpointPath",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "cid": {
-            "displayName": "Cid",
-            "rid": "ri.MapsDataSourcePin.cid",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "artifactSha256": {
-            "displayName": "ArtifactSha256",
-            "rid": "ri.MapsDataSourcePin.artifactSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "upstreamSha256": {
-            "displayName": "UpstreamSha256",
-            "rid": "ri.MapsDataSourcePin.upstreamSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "maxBytes": {
-            "displayName": "MaxBytes",
-            "rid": "ri.MapsDataSourcePin.maxBytes",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "cacheTtlSeconds": {
             "dataType": {
               "type": "integer"
             },
-            "typeClasses": []
-          },
-          "consentMode": {
-            "displayName": "ConsentMode",
-            "rid": "ri.MapsDataSourcePin.consentMode",
+            "displayName": "CacheTtlSeconds",
+            "rid": "ri.MapsTileServerDeployment.cacheTtlSeconds",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "egressDefaultOff": {
-            "displayName": "EgressDefaultOff",
-            "rid": "ri.MapsDataSourcePin.egressDefaultOff",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MapsTileServerDeployment.canonicalTargetId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.MapsDataSourcePin.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.MapsDataSourcePin.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "typeClasses": []
+            "displayName": "CreatedAt",
+            "rid": "ri.MapsTileServerDeployment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentId",
+            "rid": "ri.MapsTileServerDeployment.deploymentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MapsTileServerDeployment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MapsTileServerDeployment.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fqdn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Fqdn",
+            "rid": "ri.MapsTileServerDeployment.fqdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MapsTileServerDeployment.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kotobaIngressPending": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "KotobaIngressPending",
+            "rid": "ri.MapsTileServerDeployment.kotobaIngressPending",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MapsTileServerDeployment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MapsTileServerDeployment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runtimeTarget": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuntimeTarget",
+            "rid": "ri.MapsTileServerDeployment.runtimeTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tileFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TileFormat",
+            "rid": "ri.MapsTileServerDeployment.tileFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MapsTileServerDeployment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MapsTileServerDeployment.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "workerName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WorkerName",
+            "rid": "ri.MapsTileServerDeployment.workerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MapsDataSourcePin",
-        "aliases": [],
-        "datasources": []
+        "rid": "ri.MapsTileServerDeployment",
+        "status": "ACTIVE",
+        "titleProperty": "deploymentId"
       },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
       "linkTypes": [
         {
-          "linkTypeRid": "ri.MapsStaticReleaseArtifact.release-data-source-pins.MapsDataSourcePin",
-          "status": "ACTIVE",
-          "apiName": "staticRelease",
-          "displayName": "StaticRelease",
-          "objectTypeApiName": "MapsStaticReleaseArtifact",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "releaseId"
+          "apiName": "itonamiMapsOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiMapsOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-maps-ontology-to-repository-anchor.MapsBulkIngestDumper",
+          "objectTypeApiName": "MapsBulkIngestDumper",
+          "status": "ACTIVE"
         }
-      ]
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiMapsOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiMapsOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-maps-ontology-to-canonical-parent.MapsBulkIngestDumper",
+          "objectTypeApiName": "MapsBulkIngestDumper",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiMaps",
+    "description": "Ontology for the Itonami Maps spatial-intelligence platform covering bulk-ingest dumpers, credential contracts, tile-server deployments, place datasets, and basemap artifacts across the Tauri desktop/",
+    "displayName": "Itonami Maps Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-maps-v1"
   },
   "queryTypes": {},
-  "actionTypes": {
-    "plan-deploy": {
-      "rid": "ri.action.plan-deploy",
-      "apiName": "plan-deploy",
-      "displayName": "Plan Deploy",
-      "description": "Plan or record a Maps bulk-ingest deployment operation under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE fail-closed governance.",
-      "parameters": {
-        "operationId": {
-          "displayName": "OperationId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "contractId": {
-          "displayName": "ContractId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "command": {
-          "displayName": "Command",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "build",
-                    "value": "build"
-                  },
-                  {
-                    "displayName": "secrets",
-                    "value": "secrets"
-                  },
-                  {
-                    "displayName": "apply",
-                    "value": "apply"
-                  },
-                  {
-                    "displayName": "trigger",
-                    "value": "trigger"
-                  },
-                  {
-                    "displayName": "status",
-                    "value": "status"
-                  },
-                  {
-                    "displayName": "logs",
-                    "value": "logs"
-                  },
-                  {
-                    "displayName": "teardown",
-                    "value": "teardown"
-                  },
-                  {
-                    "displayName": "help",
-                    "value": "help"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "targetDumper": {
-          "displayName": "TargetDumper",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "imageRef": {
-          "displayName": "ImageRef",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "planSummary": {
-          "displayName": "PlanSummary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsDeployOperation"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
     },
-    "plan-secrets-sync": {
-      "rid": "ri.action.plan-secrets-sync",
-      "apiName": "plan-secrets-sync",
-      "displayName": "Plan Secrets Sync",
-      "description": "Validate and plan an ADR-0093 Credential-Card secret sync for maps-bulk-ingest without macOS Keychain access or secret leakage.",
-      "parameters": {
-        "contractId": {
-          "displayName": "ContractId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "secretName": {
-          "displayName": "SecretName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "requiredKeys": {
-          "displayName": "RequiredKeys",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "keychainProhibited": {
-          "displayName": "KeychainProhibited",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "redactionEnforced": {
-          "displayName": "RedactionEnforced",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsCredentialContract"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
     },
-    "plan-build-push": {
-      "rid": "ri.action.plan-build-push",
-      "apiName": "plan-build-push",
-      "displayName": "Plan Build & Push",
-      "description": "Plan or record a multi-pod maps-bulk-ingest OCI image build/push under ADR-2608130100 Green-Cross Security.",
-      "parameters": {
-        "operationId": {
-          "displayName": "OperationId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "contractId": {
-          "displayName": "ContractId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "command": {
-          "displayName": "Command",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "build",
-                    "value": "build"
-                  },
-                  {
-                    "displayName": "secrets",
-                    "value": "secrets"
-                  },
-                  {
-                    "displayName": "apply",
-                    "value": "apply"
-                  },
-                  {
-                    "displayName": "trigger",
-                    "value": "trigger"
-                  },
-                  {
-                    "displayName": "status",
-                    "value": "status"
-                  },
-                  {
-                    "displayName": "logs",
-                    "value": "logs"
-                  },
-                  {
-                    "displayName": "teardown",
-                    "value": "teardown"
-                  },
-                  {
-                    "displayName": "help",
-                    "value": "help"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "targetDumper": {
-          "displayName": "TargetDumper",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "imageRef": {
-          "displayName": "ImageRef",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "planSummary": {
-          "displayName": "PlanSummary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsDeployOperation"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
     },
-    "plan-apply-rollout": {
-      "rid": "ri.action.plan-apply-rollout",
-      "apiName": "plan-apply-rollout",
-      "displayName": "Plan Apply Rollout",
-      "description": "Plan or record Kubernetes deployment apply and rollout verification for a Maps bulk-ingest dumper.",
-      "parameters": {
-        "dumperId": {
-          "displayName": "DumperId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "dumperName": {
-          "displayName": "DumperName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "wikidata",
-                    "value": "wikidata"
-                  },
-                  {
-                    "displayName": "wikipedia",
-                    "value": "wikipedia"
-                  },
-                  {
-                    "displayName": "osm-planet",
-                    "value": "osm-planet"
-                  },
-                  {
-                    "displayName": "geonames",
-                    "value": "geonames"
-                  },
-                  {
-                    "displayName": "gtfs-jp",
-                    "value": "gtfs-jp"
-                  },
-                  {
-                    "displayName": "gtfs-rt",
-                    "value": "gtfs-rt"
-                  },
-                  {
-                    "displayName": "openflights",
-                    "value": "openflights"
-                  },
-                  {
-                    "displayName": "ferry-routes",
-                    "value": "ferry-routes"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "deploymentName": {
-          "displayName": "DeploymentName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "serviceFqdn": {
-          "displayName": "ServiceFqdn",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "imageRef": {
-          "displayName": "ImageRef",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "manifestPath": {
-          "displayName": "ManifestPath",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsBulkIngestDumper"
-        }
-      ],
-      "status": "ACTIVE"
-    },
-    "plan-trigger-dumper": {
-      "rid": "ri.action.plan-trigger-dumper",
-      "apiName": "plan-trigger-dumper",
-      "displayName": "Plan Trigger Dumper",
-      "description": "Plan or record a dumper /trigger POST operation for one or all active Maps bulk-ingest dumpers.",
-      "parameters": {
-        "operationId": {
-          "displayName": "OperationId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "contractId": {
-          "displayName": "ContractId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "command": {
-          "displayName": "Command",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "build",
-                    "value": "build"
-                  },
-                  {
-                    "displayName": "secrets",
-                    "value": "secrets"
-                  },
-                  {
-                    "displayName": "apply",
-                    "value": "apply"
-                  },
-                  {
-                    "displayName": "trigger",
-                    "value": "trigger"
-                  },
-                  {
-                    "displayName": "status",
-                    "value": "status"
-                  },
-                  {
-                    "displayName": "logs",
-                    "value": "logs"
-                  },
-                  {
-                    "displayName": "teardown",
-                    "value": "teardown"
-                  },
-                  {
-                    "displayName": "help",
-                    "value": "help"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "targetDumper": {
-          "displayName": "TargetDumper",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "imageRef": {
-          "displayName": "ImageRef",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "planSummary": {
-          "displayName": "PlanSummary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
-      },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsDeployOperation"
-        }
-      ],
-      "status": "ACTIVE"
-    },
-    "plan-teardown": {
-      "rid": "ri.action.plan-teardown",
-      "apiName": "plan-teardown",
-      "displayName": "Plan Teardown",
-      "description": "Plan or record PVC-preserving teardown of maps-bulk-ingest deployments and services.",
-      "parameters": {
-        "operationId": {
-          "displayName": "OperationId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "contractId": {
-          "displayName": "ContractId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "command": {
-          "displayName": "Command",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "build",
-                    "value": "build"
-                  },
-                  {
-                    "displayName": "secrets",
-                    "value": "secrets"
-                  },
-                  {
-                    "displayName": "apply",
-                    "value": "apply"
-                  },
-                  {
-                    "displayName": "trigger",
-                    "value": "trigger"
-                  },
-                  {
-                    "displayName": "status",
-                    "value": "status"
-                  },
-                  {
-                    "displayName": "logs",
-                    "value": "logs"
-                  },
-                  {
-                    "displayName": "teardown",
-                    "value": "teardown"
-                  },
-                  {
-                    "displayName": "help",
-                    "value": "help"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "targetDumper": {
-          "displayName": "TargetDumper",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "namespace": {
-          "displayName": "Namespace",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "imageRef": {
-          "displayName": "ImageRef",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "planSummary": {
-          "displayName": "PlanSummary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
-      },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsDeployOperation"
-        }
-      ],
-      "status": "ACTIVE"
-    },
-    "record-static-build-verification": {
-      "rid": "ri.action.record-static-build-verification",
-      "apiName": "record-static-build-verification",
-      "displayName": "Record Static Build Verification",
-      "description": "Record verification of the @itonami/maps static dist/ release manifest, vendor runtime pins, and descriptor-derived CSP.",
-      "parameters": {
-        "releaseId": {
-          "displayName": "ReleaseId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "appId": {
-          "displayName": "AppId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "version": {
-          "displayName": "Version",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "tauriVersion": {
-          "displayName": "TauriVersion",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "pinnedFileCount": {
-          "displayName": "PinnedFileCount",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "runtimePinSha256": {
-          "displayName": "RuntimePinSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "releaseManifestSha256": {
-          "displayName": "ReleaseManifestSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "cspDerived": {
-          "displayName": "CspDerived",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "egressDefaultOff": {
-          "displayName": "EgressDefaultOff",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "credentialSource": {
-          "displayName": "CredentialSource",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "credential-card-env",
-                    "value": "credential-card-env"
-                  },
-                  {
-                    "displayName": "injected-keystore",
-                    "value": "injected-keystore"
-                  },
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
-      },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "MapsStaticReleaseArtifact"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
     }
-  },
-  "actionTypesFullMetadata": {},
-  "ontology": {
-    "apiName": "app-itonami-maps",
-    "rid": "ri.ontology.itonami.ontology.app-itonami-maps",
-    "displayName": "Itonami Maps Operations & Release Ontology",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-maps bulk-ingest deployment governance, ADR-0093 credential contracts, ADR-2608130100 Green-Cross fail-closed controls, and static release verification."
   },
   "valueTypes": {}
 }

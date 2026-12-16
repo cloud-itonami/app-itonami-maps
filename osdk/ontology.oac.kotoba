@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-maps
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamimapsontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-maps")
+  (:iri-base "https://itonami.cloud/ns/itonami-maps-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :itonami-maps-ontology/MapsBulkIngestDumper
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/dumperId)
+    (:required [:itonami-maps-ontology/dumperId :itonami-maps-ontology/dumperName :itonami-maps-ontology/namespace :itonami-maps-ontology/deploymentName :itonami-maps-ontology/serviceFqdn :itonami-maps-ontology/imageRef :itonami-maps-ontology/manifestPath])
+    (:invariant "A MapsBulkIngestDumper must have dryRunVerified=true and egressDefaultOff=true before its executionMode transitions from 'dry-run' to 'live'")
+    (:meaning "Governs the lifecycle and safety constraints of bulk-ingest dumper execution, enforcing egress-off defaults and dry-run verification before"))
+
+  (class :itonami-maps-ontology/MapsCredentialContract
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/contractId)
+    (:required [:itonami-maps-ontology/contractId :itonami-maps-ontology/secretName :itonami-maps-ontology/namespace :itonami-maps-ontology/credentialSource :itonami-maps-ontology/requiredKeys :itonami-maps-ontology/keychainProhibited :itonami-maps-ontology/redactionEnforced :itonami-maps-ontology/dumperId])
+    (:invariant "A MapsCredentialContract with redactionEnforced=true must never have its secretName or requiredKeys values appear in any log stream associat")
+    (:meaning "Establishes the boundary between credential consumption and log output, ensuring secrets are never exposed in plaintext."))
+
+  (class :itonami-maps-ontology/MapsTileServerDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/deploymentId)
+    (:required [:itonami-maps-ontology/deploymentId :itonami-maps-ontology/workerName :itonami-maps-ontology/fqdn :itonami-maps-ontology/runtimeTarget :itonami-maps-ontology/kotobaIngressPending :itonami-maps-ontology/tileFormat :itonami-maps-ontology/cacheTtlSeconds :itonami-maps-ontology/artifactId])
+    (:invariant "A MapsTileServerDeployment with runtimeTarget='wasm' must have kotobaIngressPending=false before being marked active.")
+    (:meaning "Tracks the runtime qualification state of tile-server deployments, bridging ClojureScript and Kotoba ingress readiness."))
+
+  (class :itonami-maps-ontology/MapsPlaceDataset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/datasetId)
+    (:required [:itonami-maps-ontology/datasetId :itonami-maps-ontology/datasetName :itonami-maps-ontology/filePath :itonami-maps-ontology/resolution :itonami-maps-ontology/featureCount :itonami-maps-ontology/digestSha256 :itonami-maps-ontology/offlineBundled :itonami-maps-ontology/deploymentId])
+    (:invariant "A MapsPlaceDataset with offlineBundled=true must have a non-empty digestSha256 and consentRequired=true.")
+    (:meaning "Enforces digest-pinned integrity for place datasets used in consented offline downloads within the Tauri application."))
+
+  (class :itonami-maps-ontology/MapsBasemapArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/artifactId)
+    (:required [:itonami-maps-ontology/artifactId :itonami-maps-ontology/artifactName :itonami-maps-ontology/sourceProjection :itonami-maps-ontology/zoomLevelMin :itonami-maps-ontology/zoomLevelMax :itonami-maps-ontology/tileSizePx :itonami-maps-ontology/preparedByScript])
+    (:invariant "A MapsBasemapArtifact with readyForOffline=true must have a non-empty digestSha256 and preparedByScript set to 'prepare-basemap.mts'.")
+    (:meaning "Records the build provenance of basemap artifacts, linking them to the prepare-basemap.mts script and their source projection."))
+
+  (class :itonami-maps-ontology/MapsTauriAppBuild
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-maps-ontology/buildId)
+    (:required [:itonami-maps-ontology/buildId :itonami-maps-ontology/buildVersion :itonami-maps-ontology/targetPlatform :itonami-maps-ontology/rustToolchainVersion :itonami-maps-ontology/tauriVersion :itonami-maps-ontology/iconSetComplete :itonami-maps-ontology/androidMinSdk :itonami-maps-ontology/datasetId :itonami-maps-ontology/artifactId])
+    (:invariant "A MapsTauriAppBuild with targetPlatform='android' must have iconSetComplete=true and androidMinSdk >= 24.")
+    (:meaning "Ensures that every Tauri app build has complete icon sets and valid platform-specific configuration before finalization."))
+
+  (relation :itonami-maps-ontology/dumperConsumesCredential
+    (:from :itonami-maps-ontology/MapsBulkIngestDumper)
+    (:to :itonami-maps-ontology/MapsCredentialContract)
+    (:foreign-key :itonami-maps-ontology/dumperId))
+
+  (relation :itonami-maps-ontology/tileServerServesDataset
+    (:from :itonami-maps-ontology/MapsTileServerDeployment)
+    (:to :itonami-maps-ontology/MapsPlaceDataset)
+    (:foreign-key :itonami-maps-ontology/deploymentId))
+
+  (relation :itonami-maps-ontology/basemapFeedsTileServer
+    (:from :itonami-maps-ontology/MapsBasemapArtifact)
+    (:to :itonami-maps-ontology/MapsTileServerDeployment)
+    (:foreign-key :itonami-maps-ontology/artifactId))
+
+  (relation :itonami-maps-ontology/datasetBundledInBuild
+    (:from :itonami-maps-ontology/MapsPlaceDataset)
+    (:to :itonami-maps-ontology/MapsTauriAppBuild)
+    (:foreign-key :itonami-maps-ontology/datasetId))
+
+  (relation :itonami-maps-ontology/buildIncludesBasemap
+    (:from :itonami-maps-ontology/MapsBasemapArtifact)
+    (:to :itonami-maps-ontology/MapsTauriAppBuild)
+    (:foreign-key :itonami-maps-ontology/artifactId))
+
+  (cross-relation :itonami-maps-ontology/itonamiMapsOntologyToRepositoryAnchor
+    (:from :itonami-maps-ontology/MapsBulkIngestDumper)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-maps-ontology/repositoryAnchorId))
+
+  (cross-relation :itonami-maps-ontology/itonamiMapsOntologyToCanonicalParent
+    (:from :itonami-maps-ontology/MapsBulkIngestDumper)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-maps-ontology/canonicalTargetId))
+
+  (action :itonami-maps-ontology/verify-dumper-dry-run
+    (:target :itonami-maps-ontology/MapsBulkIngestDumper)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a bulk-ingest dumper as dry-run verified after successful validation, updating the dryRunVerified flag and recording the validation digest."))
+
+  (action :itonami-maps-ontology/rotate-credential-contract
+    (:target :itonami-maps-ontology/MapsCredentialContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a credential rotation event, updating the lastRotatedAt timestamp and resetting the rotation interval counter."))
+
+  (action :itonami-maps-ontology/activate-tile-server-deployment
+    (:target :itonami-maps-ontology/MapsTileServerDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a tile-server deployment as active, recording the deployment timestamp and enabling tile serving."))
+
+  (action :itonami-maps-ontology/sync-place-dataset
+    (:target :itonami-maps-ontology/MapsPlaceDataset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a dataset synchronization event, updating the lastSyncedAt timestamp and verifying the digest against the pinned value."))
+
+  (action :itonami-maps-ontology/prepare-basemap-artifact
+    (:target :itonami-maps-ontology/MapsBasemapArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a basemap artifact as prepared and ready for offline bundling, computing and storing the SHA-256 digest."))
+
+  (action :itonami-maps-ontology/finalize-tauri-app-build
+    (:target :itonami-maps-ontology/MapsTauriAppBuild)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Tauri app build as finalized, verifying icon completeness and recording the build completion timestamp."))
+
+)

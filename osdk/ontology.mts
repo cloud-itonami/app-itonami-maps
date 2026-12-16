@@ -1,18 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  ACTIVE_DUMPERS,
-  CREDENTIAL_SOURCES,
-  DEPLOY_COMMANDS,
-  EXECUTION_MODES,
-  OPERATION_STATUSES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -24,14 +23,115 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-// ── ObjectTypes (5) ──────────────────────────────────────────────────────────
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
 
-export const mapsBulkIngestDumper = defineObject({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objMapsBulkIngestDumper = defineObject({
   apiName: "MapsBulkIngestDumper",
   displayName: "Maps Bulk-Ingest Dumper",
   pluralDisplayName: "Maps Bulk-Ingest Dumpers",
+  description: "A Python-based dumper/consumer pipeline that extracts spatial data from upstream sources and feeds it into the Itonami Maps tile-server subsystem.",
   primaryKeyPropertyApiName: "dumperId",
-  titlePropertyApiName: "dumperName",
+  titlePropertyApiName: "dumperId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     dumperId: str(),
     dumperName: str(),
@@ -40,22 +140,26 @@ export const mapsBulkIngestDumper = defineObject({
     serviceFqdn: str(),
     imageRef: str(),
     manifestPath: str(),
-    executionMode: str(),
-    egressDefaultOff: bool(),
-    credentialSource: str(),
-    dryRunVerified: bool(),
-    validationDigest: str(),
-    status: str(),
-    recordedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mapsCredentialContract = defineObject({
+export const objMapsCredentialContract = defineObject({
   apiName: "MapsCredentialContract",
   displayName: "Maps Credential Contract",
   pluralDisplayName: "Maps Credential Contracts",
+  description: "A governed contract defining which secrets a subsystem may consume, enforcing redaction and prohibiting keychain storage.",
   primaryKeyPropertyApiName: "contractId",
-  titlePropertyApiName: "secretName",
+  titlePropertyApiName: "contractId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     contractId: str(),
     secretName: str(),
@@ -64,291 +168,406 @@ export const mapsCredentialContract = defineObject({
     requiredKeys: str(),
     keychainProhibited: bool(),
     redactionEnforced: bool(),
-    egressDefaultOff: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    dumperId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mapsDeployOperation = defineObject({
-  apiName: "MapsDeployOperation",
-  displayName: "Maps Deploy Operation",
-  pluralDisplayName: "Maps Deploy Operations",
-  primaryKeyPropertyApiName: "operationId",
-  titlePropertyApiName: "command",
+export const objMapsTileServerDeployment = defineObject({
+  apiName: "MapsTileServerDeployment",
+  displayName: "Maps Tile Server Deployment",
+  pluralDisplayName: "Maps Tile Server Deployments",
+  description: "A Cloudflare Worker deployment serving map tiles from the maps-tile-server subsystem, migrated to ClojureScript per ADR-2606290000.",
+  primaryKeyPropertyApiName: "deploymentId",
+  titlePropertyApiName: "deploymentId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    operationId: str(),
-    contractId: str(),
-    command: str(),
-    targetDumper: str(),
-    namespace: str(),
-    imageRef: str(),
-    executionMode: str(),
-    egressDefaultOff: bool(),
-    credentialSource: str(),
-    dryRunVerified: bool(),
-    validationDigest: str(),
-    status: str(),
-    planSummary: str(),
-    recordedAt: ts(),
+    deploymentId: str(),
+    workerName: str(),
+    fqdn: str(),
+    runtimeTarget: str(),
+    kotobaIngressPending: bool(),
+    tileFormat: str(),
+    cacheTtlSeconds: int(),
+    artifactId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mapsStaticReleaseArtifact = defineObject({
-  apiName: "MapsStaticReleaseArtifact",
-  displayName: "Maps Static Release Artifact",
-  pluralDisplayName: "Maps Static Release Artifacts",
-  primaryKeyPropertyApiName: "releaseId",
-  titlePropertyApiName: "appId",
+export const objMapsPlaceDataset = defineObject({
+  apiName: "MapsPlaceDataset",
+  displayName: "Maps Place Dataset",
+  pluralDisplayName: "Maps Place Datasets",
+  description: "A geographic place dataset used by the Itonami Maps application, such as places-50m.json or world-110m.json, with digest pinning for offline integrity.",
+  primaryKeyPropertyApiName: "datasetId",
+  titlePropertyApiName: "datasetId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    releaseId: str(),
-    appId: str(),
-    version: str(),
+    datasetId: str(),
+    datasetName: str(),
+    filePath: str(),
+    resolution: str(),
+    featureCount: int(),
+    digestSha256: str(),
+    offlineBundled: bool(),
+    deploymentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMapsBasemapArtifact = defineObject({
+  apiName: "MapsBasemapArtifact",
+  displayName: "Maps Basemap Artifact",
+  pluralDisplayName: "Maps Basemap Artifacts",
+  description: "A prepared basemap artifact produced by the prepare-basemap.mts build script, used as the background layer in the Tauri maps application.",
+  primaryKeyPropertyApiName: "artifactId",
+  titlePropertyApiName: "artifactId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    artifactId: str(),
+    artifactName: str(),
+    sourceProjection: str(),
+    zoomLevelMin: int(),
+    zoomLevelMax: int(),
+    tileSizePx: int(),
+    preparedByScript: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMapsTauriAppBuild = defineObject({
+  apiName: "MapsTauriAppBuild",
+  displayName: "Maps Tauri App Build",
+  pluralDisplayName: "Maps Tauri App Builds",
+  description: "A build record for the Tauri v3 desktop and mobile application, tracking platform targets, icon generation, and Rust/Tauri configuration.",
+  primaryKeyPropertyApiName: "buildId",
+  titlePropertyApiName: "buildId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    buildId: str(),
+    buildVersion: str(),
+    targetPlatform: str(),
+    rustToolchainVersion: str(),
     tauriVersion: str(),
-    pinnedFileCount: int(),
-    runtimePinSha256: str(),
-    releaseManifestSha256: str(),
-    cspDerived: str(),
-    executionMode: str(),
-    egressDefaultOff: bool(),
-    credentialSource: str(),
-    dryRunVerified: bool(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    iconSetComplete: bool(),
+    androidMinSdk: int(),
+    datasetId: str(),
+    artifactId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mapsDataSourcePin = defineObject({
-  apiName: "MapsDataSourcePin",
-  displayName: "Maps Data Source Pin",
-  pluralDisplayName: "Maps Data Source Pins",
-  primaryKeyPropertyApiName: "pinId",
-  titlePropertyApiName: "operationName",
-  properties: {
-    pinId: str(),
-    releaseId: str(),
-    operationName: str(),
-    capability: str(),
-    service: str(),
-    endpointOrigin: str(),
-    endpointPath: str(),
-    cid: str(),
-    artifactSha256: str(),
-    upstreamSha256: str(),
-    maxBytes: int(),
-    consentMode: str(),
-    egressDefaultOff: bool(),
-    status: str(),
-    recordedAt: ts(),
+export const linkDumperConsumesCredential = defineLink({
+  apiName: "dumperConsumesCredential",
+  one: {
+    object: objMapsBulkIngestDumper,
+    metadata: {
+      apiName: "credentialContracts",
+      displayName: "credentialContracts",
+      pluralDisplayName: "credentialContracts",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objMapsCredentialContract,
+    metadata: {
+      apiName: "dumpers",
+      displayName: "dumpers",
+      pluralDisplayName: "dumpers",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "dumperId",
 });
 
-// ── LinkTypes (2) ────────────────────────────────────────────────────────────
-
-export const credentialDeployOperations = defineLink({
-  apiName: "credential-deploy-operations",
-  one: { object: mapsCredentialContract, metadata: { apiName: "deployOperations" } },
-  toMany: { object: mapsDeployOperation, metadata: { apiName: "credentialContract" } },
-  manyForeignKeyProperty: "contractId",
+export const linkTileServerServesDataset = defineLink({
+  apiName: "tileServerServesDataset",
+  one: {
+    object: objMapsTileServerDeployment,
+    metadata: {
+      apiName: "servedDatasets",
+      displayName: "servedDatasets",
+      pluralDisplayName: "servedDatasets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMapsPlaceDataset,
+    metadata: {
+      apiName: "tileServers",
+      displayName: "tileServers",
+      pluralDisplayName: "tileServers",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "deploymentId",
 });
 
-export const releaseDataSourcePins = defineLink({
-  apiName: "release-data-source-pins",
-  one: { object: mapsStaticReleaseArtifact, metadata: { apiName: "dataSourcePins" } },
-  toMany: { object: mapsDataSourcePin, metadata: { apiName: "staticRelease" } },
-  manyForeignKeyProperty: "releaseId",
+export const linkBasemapFeedsTileServer = defineLink({
+  apiName: "basemapFeedsTileServer",
+  one: {
+    object: objMapsBasemapArtifact,
+    metadata: {
+      apiName: "tileServerDeployments",
+      displayName: "tileServerDeployments",
+      pluralDisplayName: "tileServerDeployments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMapsTileServerDeployment,
+    metadata: {
+      apiName: "basemapArtifacts",
+      displayName: "basemapArtifacts",
+      pluralDisplayName: "basemapArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "artifactId",
 });
 
-// ── ActionTypes (7) ──────────────────────────────────────────────────────────
-
-const deployOperationParams = {
-  operationId: { customParameterType: "string" as const, required: true },
-  contractId: { customParameterType: "string" as const, required: true },
-  command: {
-    customParameterType: "string" as const,
-    required: true,
-    allowedValues: oneOf(DEPLOY_COMMANDS),
+export const linkDatasetBundledInBuild = defineLink({
+  apiName: "datasetBundledInBuild",
+  one: {
+    object: objMapsPlaceDataset,
+    metadata: {
+      apiName: "appBuilds",
+      displayName: "appBuilds",
+      pluralDisplayName: "appBuilds",
+      visibility: "NORMAL",
+    },
   },
-  targetDumper: { customParameterType: "string" as const, required: true },
-  namespace: { customParameterType: "string" as const, required: true },
-  imageRef: { customParameterType: "string" as const, required: true },
-  executionMode: {
-    customParameterType: "string" as const,
-    required: true,
-    allowedValues: oneOf(EXECUTION_MODES),
+  toMany: {
+    object: objMapsTauriAppBuild,
+    metadata: {
+      apiName: "datasets",
+      displayName: "datasets",
+      pluralDisplayName: "datasets",
+      visibility: "NORMAL",
+    },
   },
-  egressDefaultOff: { customParameterType: "boolean" as const, required: true },
-  credentialSource: {
-    customParameterType: "string" as const,
-    required: true,
-    allowedValues: oneOf(CREDENTIAL_SOURCES),
-  },
-  dryRunVerified: { customParameterType: "boolean" as const, required: true },
-  validationDigest: { customParameterType: "string" as const, required: true },
-  status: {
-    customParameterType: "string" as const,
-    required: true,
-    allowedValues: oneOf(OPERATION_STATUSES),
-  },
-  planSummary: { customParameterType: "string" as const, required: true },
-  recordedAt: { customParameterType: "timestamp" as const, required: true },
-};
-
-export const planDeploy = defineCreateObjectAction({
-  objectType: mapsDeployOperation,
-  apiName: "plan-deploy",
-  displayName: "Plan Deploy",
-  description:
-    "Plan or record a Maps bulk-ingest deployment operation under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE fail-closed governance.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: deployOperationParams,
+  manyForeignKeyProperty: "datasetId",
 });
 
-export const planSecretsSync = defineCreateObjectAction({
-  objectType: mapsCredentialContract,
-  apiName: "plan-secrets-sync",
-  displayName: "Plan Secrets Sync",
-  description:
-    "Validate and plan an ADR-0093 Credential-Card secret sync for maps-bulk-ingest without macOS Keychain access or secret leakage.",
-  primaryKeyOption: "userInput",
+export const linkBuildIncludesBasemap = defineLink({
+  apiName: "buildIncludesBasemap",
+  one: {
+    object: objMapsBasemapArtifact,
+    metadata: {
+      apiName: "appBuilds",
+      displayName: "appBuilds",
+      pluralDisplayName: "appBuilds",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMapsTauriAppBuild,
+    metadata: {
+      apiName: "basemapArtifacts",
+      displayName: "basemapArtifacts",
+      pluralDisplayName: "basemapArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "artifactId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiMapsOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiMapsOntologyGovernedRecords",
+      displayName: "itonamiMapsOntologyGovernedRecords",
+      pluralDisplayName: "itonamiMapsOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMapsBulkIngestDumper,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiMapsOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiMapsOntologyDomainItems",
+      displayName: "itonamiMapsOntologyDomainItems",
+      pluralDisplayName: "itonamiMapsOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMapsBulkIngestDumper,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionVerifyDumperDryRun = defineCreateObjectAction({
+  objectType: objMapsBulkIngestDumper,
+  apiName: "verify-dumper-dry-run",
+  displayName: "Verify Dumper Dry Run",
+  description: "Marks a bulk-ingest dumper as dry-run verified after successful validation, updating the dryRunVerified flag and recording the validation digest.",
+  status: "active",
   parameterConfiguration: {
-    contractId: { customParameterType: "string", required: true },
-    secretName: { customParameterType: "string", required: true },
-    namespace: { customParameterType: "string", required: true },
-    credentialSource: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(CREDENTIAL_SOURCES),
-    },
-    requiredKeys: { customParameterType: "string", required: true },
-    keychainProhibited: { customParameterType: "boolean", required: true },
-    redactionEnforced: { customParameterType: "boolean", required: true },
-    egressDefaultOff: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    verifiedAt: { customParameterType: "timestamp", required: true },
+    dumperId: reqStr(),
+    dumperName: reqStr(),
+    namespace: reqStr(),
+    deploymentName: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const planBuildPush = defineCreateObjectAction({
-  objectType: mapsDeployOperation,
-  apiName: "plan-build-push",
-  displayName: "Plan Build & Push",
-  description:
-    "Plan or record a multi-pod maps-bulk-ingest OCI image build/push under ADR-2608130100 Green-Cross Security.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: deployOperationParams,
-});
-
-export const planApplyRollout = defineCreateObjectAction({
-  objectType: mapsBulkIngestDumper,
-  apiName: "plan-apply-rollout",
-  displayName: "Plan Apply Rollout",
-  description:
-    "Plan or record Kubernetes deployment apply and rollout verification for a Maps bulk-ingest dumper.",
-  primaryKeyOption: "userInput",
+export const actionRotateCredentialContract = defineCreateObjectAction({
+  objectType: objMapsCredentialContract,
+  apiName: "rotate-credential-contract",
+  displayName: "Rotate Credential Contract",
+  description: "Records a credential rotation event, updating the lastRotatedAt timestamp and resetting the rotation interval counter.",
+  status: "active",
   parameterConfiguration: {
-    dumperId: { customParameterType: "string", required: true },
-    dumperName: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(ACTIVE_DUMPERS),
-    },
-    namespace: { customParameterType: "string", required: true },
-    deploymentName: { customParameterType: "string", required: true },
-    serviceFqdn: { customParameterType: "string", required: true },
-    imageRef: { customParameterType: "string", required: true },
-    manifestPath: { customParameterType: "string", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    egressDefaultOff: { customParameterType: "boolean", required: true },
-    credentialSource: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(CREDENTIAL_SOURCES),
-    },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    recordedAt: { customParameterType: "timestamp", required: true },
+    contractId: reqStr(),
+    secretName: reqStr(),
+    namespace: reqStr(),
+    credentialSource: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const planTriggerDumper = defineCreateObjectAction({
-  objectType: mapsDeployOperation,
-  apiName: "plan-trigger-dumper",
-  displayName: "Plan Trigger Dumper",
-  description:
-    "Plan or record a dumper /trigger POST operation for one or all active Maps bulk-ingest dumpers.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: deployOperationParams,
-});
-
-export const planTeardown = defineCreateObjectAction({
-  objectType: mapsDeployOperation,
-  apiName: "plan-teardown",
-  displayName: "Plan Teardown",
-  description:
-    "Plan or record PVC-preserving teardown of maps-bulk-ingest deployments and services.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: deployOperationParams,
-});
-
-export const recordStaticBuildVerification = defineCreateObjectAction({
-  objectType: mapsStaticReleaseArtifact,
-  apiName: "record-static-build-verification",
-  displayName: "Record Static Build Verification",
-  description:
-    "Record verification of the @itonami/maps static dist/ release manifest, vendor runtime pins, and descriptor-derived CSP.",
-  primaryKeyOption: "userInput",
+export const actionActivateTileServerDeployment = defineCreateObjectAction({
+  objectType: objMapsTileServerDeployment,
+  apiName: "activate-tile-server-deployment",
+  displayName: "Activate Tile Server Deployment",
+  description: "Marks a tile-server deployment as active, recording the deployment timestamp and enabling tile serving.",
+  status: "active",
   parameterConfiguration: {
-    releaseId: { customParameterType: "string", required: true },
-    appId: { customParameterType: "string", required: true },
-    version: { customParameterType: "string", required: true },
-    tauriVersion: { customParameterType: "string", required: true },
-    pinnedFileCount: { customParameterType: "integer", required: true },
-    runtimePinSha256: { customParameterType: "string", required: true },
-    releaseManifestSha256: { customParameterType: "string", required: true },
-    cspDerived: { customParameterType: "string", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    egressDefaultOff: { customParameterType: "boolean", required: true },
-    credentialSource: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(CREDENTIAL_SOURCES),
-    },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    verifiedAt: { customParameterType: "timestamp", required: true },
+    deploymentId: reqStr(),
+    workerName: reqStr(),
+    fqdn: reqStr(),
+    runtimeTarget: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSyncPlaceDataset = defineCreateObjectAction({
+  objectType: objMapsPlaceDataset,
+  apiName: "sync-place-dataset",
+  displayName: "Sync Place Dataset",
+  description: "Records a dataset synchronization event, updating the lastSyncedAt timestamp and verifying the digest against the pinned value.",
+  status: "active",
+  parameterConfiguration: {
+    datasetId: reqStr(),
+    datasetName: reqStr(),
+    filePath: reqStr(),
+    resolution: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPrepareBasemapArtifact = defineCreateObjectAction({
+  objectType: objMapsBasemapArtifact,
+  apiName: "prepare-basemap-artifact",
+  displayName: "Prepare Basemap Artifact",
+  description: "Marks a basemap artifact as prepared and ready for offline bundling, computing and storing the SHA-256 digest.",
+  status: "active",
+  parameterConfiguration: {
+    artifactId: reqStr(),
+    artifactName: reqStr(),
+    sourceProjection: reqStr(),
+    zoomLevelMin: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFinalizeTauriAppBuild = defineCreateObjectAction({
+  objectType: objMapsTauriAppBuild,
+  apiName: "finalize-tauri-app-build",
+  displayName: "Finalize Tauri App Build",
+  description: "Marks a Tauri app build as finalized, verifying icon completeness and recording the build completion timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    buildId: reqStr(),
+    buildVersion: reqStr(),
+    targetPlatform: reqStr(),
+    rustToolchainVersion: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
