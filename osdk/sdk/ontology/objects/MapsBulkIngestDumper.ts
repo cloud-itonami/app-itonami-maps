@@ -1,6 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MapsCredentialContract } from './MapsCredentialContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,42 +19,48 @@ import type {
 
 export namespace MapsBulkIngestDumper {
   export type PropertyKeys =
-    | 'credentialSource'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'deploymentName'
-    | 'dryRunVerified'
     | 'dumperId'
     | 'dumperName'
-    | 'egressDefaultOff'
+    | 'egressPermitted'
     | 'executionMode'
+    | 'governanceStatus'
     | 'imageRef'
     | 'manifestPath'
     | 'namespace'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serviceFqdn'
-    | 'status'
+    | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly credentialContracts: MapsCredentialContract.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CredentialSource'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly credentialSource: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'DeploymentName'
      */
     readonly deploymentName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +76,21 @@ export namespace MapsBulkIngestDumper {
     /**
      *   property status: active
      *
-     *   display name: 'EgressDefaultOff'
+     *   display name: 'EgressPermitted'
      */
-    readonly egressDefaultOff: $PropType['boolean'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +112,15 @@ export namespace MapsBulkIngestDumper {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,9 +130,9 @@ export namespace MapsBulkIngestDumper {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +169,7 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
     strictProps: MapsBulkIngestDumper.StrictProps;
     requiredProps: 'dumperId';
     apiName: 'MapsBulkIngestDumper';
-    description: undefined;
+    description: 'A Python-based dumper/consumer pipeline that extracts spatial data from upstream sources and feeds it into the Itonami Maps tile-server subsystem.';
     displayName: 'Maps Bulk-Ingest Dumper';
     icon: {
       type: 'blueprint';
@@ -156,9 +177,17 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      credentialContracts: $ObjectMetadata.Link<MapsCredentialContract, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'dumperId';
     primaryKeyType: 'string';
@@ -166,21 +195,21 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CredentialSource'
+       *   display name: 'CanonicalTargetId'
        */
-      credentialSource: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'DeploymentName'
        */
       deploymentName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +225,21 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressDefaultOff'
+       *   display name: 'EgressPermitted'
        */
-      egressDefaultOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,9 +261,15 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,9 +279,9 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,7 +291,7 @@ export interface MapsBulkIngestDumper extends $ObjectTypeDefinition {
     };
     rid: 'ri.MapsBulkIngestDumper';
     status: 'ACTIVE';
-    titleProperty: 'dumperName';
+    titleProperty: 'dumperId';
     type: 'object';
     visibility: undefined;
   };

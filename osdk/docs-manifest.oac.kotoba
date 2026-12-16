@@ -1,0 +1,108 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-maps
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamimapsontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-maps")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 16)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 48566)
+    (:md/sha256 "f705ec407238a3fda1fd239e6cdb0f428a753f795abaee89304720173f493d09"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 22791)
+    (:md/sha256 "acadef56f45472a8550540baf717217f847fd47cdd6dee8dac916c0d49b041bc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 13802)
+    (:md/sha256 "438b9bb0639a5e6a5f53d5c44daa0772be43a6a4d05f9f2a6a82df0e995e8c99"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 7312)
+    (:md/sha256 "871a34fbe800ae3b9b4220de2af67a696c6b0e360497a1d35a45c7f25e08d699"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "appview/maps-tile-server-t1l3srv0/README.md")
+    (:md/role :readme)
+    (:md/bytes 5580)
+    (:md/sha256 "639ac062da8786c2fb762fdf0f70e59af4f54d9e3683efe84306eb99e399b4ba"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "bulk-ingest/COMMUNITY-OPERATOR-HANDOVER.md")
+    (:md/role :doc)
+    (:md/bytes 6419)
+    (:md/sha256 "d8e910b02cbf0c45ffd08f35d63706275a55fba319f67484bc1a6adace291c82"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "bulk-ingest/PORT-NOTES.md")
+    (:md/role :doc)
+    (:md/bytes 7030)
+    (:md/sha256 "35b444d80299457ccdec5e2cb7e0384d141ba1e3af59225a05819101d625bab3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "bulk-ingest/README.md")
+    (:md/role :readme)
+    (:md/bytes 6175)
+    (:md/sha256 "4f63100b5a6db7ed5351fdbdaa6021ed9467833b9334921c39b4a12fab7cc8ca"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "bulk-ingest/RUNBOOK-PHASE-3.md")
+    (:md/role :doc)
+    (:md/bytes 7362)
+    (:md/sha256 "91851fa13b5dfd10748eac4d67a8499b406775e313082e9c7c71686c11061e1b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "bulk-ingest/workers/MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 7940)
+    (:md/sha256 "3fd03d1d917c8d0b66d2f16d35ef5568eba9e32a8be2fa7e3e8a118cca090643"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/evidence/awai-3464-yataverse-mirror-20261118/README.md")
+    (:md/role :readme)
+    (:md/bytes 2331)
+    (:md/sha256 "2718d81f3696c61c6d5e028802036326828f037efe07e48954706e1b99a2faab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14841)
+    (:md/sha256 "f716f50ff77cc6ed9eceaf729e780ec8be1021cf079967e0f27c782d29085bfd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 11640)
+    (:md/sha256 "3fde3ef881442437718d9dc91c2ebb0ab21d65f8a3dfdc9c5bbf59ba4ac3038a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "runpod-endpoint-gsplat/README.md")
+    (:md/role :readme)
+    (:md/bytes 6359)
+    (:md/sha256 "323af70b29d05bc60d0e0171c54b7b21d27d1ac7378b89a9b490d1483491b266"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "runpod-endpoint/README.md")
+    (:md/role :readme)
+    (:md/bytes 3976)
+    (:md/sha256 "7a8546e5362a53be30ede7dd33facd49ec21ec14fd8f3919709e9da90d35da00"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "tools/rebuild-spatial-projection.md")
+    (:md/role :doc)
+    (:md/bytes 5833)
+    (:md/sha256 "48c2054a414e1ffd9cbc5029943f3ca5312fbed6d5a7829265dcbdd6ae6aa856"))
+
+)

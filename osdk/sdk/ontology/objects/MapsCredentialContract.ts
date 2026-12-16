@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MapsDeployOperation } from './MapsDeployOperation.js';
+import type { MapsBulkIngestDumper } from './MapsBulkIngestDumper.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,35 @@ import type {
 
 export namespace MapsCredentialContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contractId'
+    | 'createdAt'
     | 'credentialSource'
-    | 'dryRunVerified'
-    | 'egressDefaultOff'
+    | 'dumperId'
+    | 'egressPermitted'
     | 'executionMode'
+    | 'governanceStatus'
     | 'keychainProhibited'
     | 'namespace'
+    | 'ontologyVerificationState'
     | 'redactionEnforced'
+    | 'repositoryAnchorId'
     | 'requiredKeys'
     | 'secretName'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly deployOperations: MapsDeployOperation.ObjectSet;
+    readonly dumpers: $SingleLinkAccessor<MapsBulkIngestDumper>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,27 +55,39 @@ export namespace MapsCredentialContract {
     /**
      *   property status: active
      *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CredentialSource'
      */
     readonly credentialSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'DumperId'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly dumperId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressDefaultOff'
+     *   display name: 'EgressPermitted'
      */
-    readonly egressDefaultOff: $PropType['boolean'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +103,21 @@ export namespace MapsCredentialContract {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RedactionEnforced'
      */
     readonly redactionEnforced: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,21 +133,15 @@ export namespace MapsCredentialContract {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +172,7 @@ export interface MapsCredentialContract extends $ObjectTypeDefinition {
     strictProps: MapsCredentialContract.StrictProps;
     requiredProps: 'contractId';
     apiName: 'MapsCredentialContract';
-    description: undefined;
+    description: 'A governed contract defining which secrets a subsystem may consume, enforcing redaction and prohibiting keychain storage.';
     displayName: 'Maps Credential Contract';
     icon: {
       type: 'blueprint';
@@ -152,15 +180,25 @@ export interface MapsCredentialContract extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      deployOperations: $ObjectMetadata.Link<MapsDeployOperation, true>;
+      dumpers: $ObjectMetadata.Link<MapsBulkIngestDumper, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'contractId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,27 +208,39 @@ export interface MapsCredentialContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CredentialSource'
        */
       credentialSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'DumperId'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      dumperId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EgressDefaultOff'
+       *   display name: 'EgressPermitted'
        */
-      egressDefaultOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +256,21 @@ export interface MapsCredentialContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RedactionEnforced'
        */
       redactionEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,25 +286,19 @@ export interface MapsCredentialContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.MapsCredentialContract';
     status: 'ACTIVE';
-    titleProperty: 'secretName';
+    titleProperty: 'contractId';
     type: 'object';
     visibility: undefined;
   };
