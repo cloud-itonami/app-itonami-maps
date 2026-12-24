@@ -6,6 +6,7 @@
  :canonical-files
  ["README.edn"
   "migration.edn"
+  "blueprint.edn"
   ".gitignore"
   "README.md"
   "docs/operator-quickstart.md"

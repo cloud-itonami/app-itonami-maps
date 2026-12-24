@@ -1,0 +1,10 @@
+{:itonami.blueprint/id "app-maps"
+ :itonami.blueprint/name "地図 (Maps) — world map and intercity routes on the device"
+ ;; ISIC Rev.5 6390: the code exists in the structure table in
+ ;; cloud-itonami/app-itonami-org-un-isic (data/rev5/classes.json). Chosen from README.md
+ ;; and app/README.md.
+ :itonami.blueprint/isic-rev5 "6390"
+ :itonami.blueprint/domain :geo/world-map
+ ;; The Tauri app in app/ works offline and has no server. The older
+ ;; appviews are not reachable (maps.etzhayyim.com did not resolve on 2026-12-25), so there is no :endpoint.
+ :itonami.blueprint/maturity :partial}
