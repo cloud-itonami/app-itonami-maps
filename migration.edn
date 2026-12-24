@@ -26,7 +26,10 @@
  :modified-by-migration
  ["appview/maps-tile-server-t1l3srv0/wrangler.jsonc"
   "appview/maps-tile-server-t1l3srv0/kotodama.jsonld"
-  "appview/maps-tile-server-t1l3srv0/README.md"]
+  "appview/maps-tile-server-t1l3srv0/README.md"
+  ;; Mapillary token を外した（AWAI-4687）。
+  "appview/maps-ui-uqpel6i6/wrangler.jsonc"
+  "appview/maps-ui-uqpel6i6/kotodama.jsonld"]
 
  ;; 継承したが **意図して撤去した** ファイル。upstream に在って手元に無くてよい。
  ;; maps-tile-server appview の TypeScript と Svelte。docs/adr/0001。
