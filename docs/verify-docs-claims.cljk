@@ -143,8 +143,9 @@
 ;; committed credential。値は出さない ——場所と件数だけ数える。
 (def ^:private token-files
   (filterv (fn [p]
-             (and (re-find #"\.(jsonc?|jsonld)$" p)
-                  (str/includes? (slurp* p) "MLY|")))
+             (and (not (str/starts-with? p "docs/"))
+                  (not (some #{p} dangling-symlinks))
+                  (boolean (re-find #"MLY\|[0-9]+\|[0-9a-f]+" (slurp* p)))))
            tracked))
 
 ;; ── 移行（docs/adr/0001）の不変条件 ───────────────────────────────────────
@@ -227,12 +228,12 @@
    {:what "maps-ui appview の tracked file 数（移行対象外・pin）"
     :got (count (under UI)) :want 73}
    {:what "maps-ui wrangler の絶対パス alias 数"        :got ui-abs-aliases          :want 8}
-   {:what "Mapillary token を含む tracked file 数"      :got (count token-files)     :want 2}
+   {:what "Mapillary token を含む tracked file 数"      :got (count token-files)     :want 0}
    ;; ---- migration.edn の申告
    {:what "migration.edn :canonical-files の件数"
     :got (count (:canonical-files migration)) :want 16}
    {:what "migration.edn :modified-by-migration の件数"
-    :got (count (:modified-by-migration migration)) :want 3}
+    :got (count (:modified-by-migration migration)) :want 5}
    {:what "migration.edn :removed-by-migration の件数"
     :got (count (:removed-by-migration migration)) :want 11}
    ;; ---- 移行（docs/adr/0001）の不変条件

@@ -187,15 +187,14 @@ has.
 
 ## Credential exposure — needs an owner, now
 
-`MAPILLARY_ACCESS_TOKEN` is committed in cleartext in two tracked files of this
-**public** repository: `appview/maps-ui-uqpel6i6/wrangler.jsonc:24` and
-`appview/maps-ui-uqpel6i6/kotodama.jsonld:7`. Deleting the lines does not
-un-publish it. It needs rotation at Mapillary and re-issue through the
-`secrets_store_secrets` binding the same file already uses for 21 other
-secrets. Left in place here deliberately: removing it would hide the exposure
-without ending it. Recorded as decision 1 of
+`MAPILLARY_ACCESS_TOKEN` was committed in cleartext in two files of this
+**public** repository (`wrangler.jsonc` and `kotodama.jsonld` of
+`appview/maps-ui-uqpel6i6/`) until 2026-12-25. The lines are gone (AWAI-4687);
+no reachable deployment uses them: all declared routes are NXDOMAIN and the
+Worker cannot be built. **The value is still in the git history and stays valid
+until it is rotated at Mapillary.** A new value belongs in a Worker secret, not
+in a tracked file. See decision 1 of
 [`docs/adr/2608180800-app-maps-inherited-defects.edn`](docs/adr/2608180800-app-maps-inherited-defects.edn).
-**The migration did not touch this file** and does not change the exposure.
 
 ## Tests that exist but have no runner
 
@@ -218,7 +217,7 @@ declarations themselves**:
 | declaration | count | meaning |
 |---|---|---|
 | `:canonical-files` | 16 | added by this repository; must be tracked and absent upstream |
-| `:modified-by-migration` | 3 | inherited but deliberately changed; must differ from upstream — a declared file that is byte-identical FAILS |
+| `:modified-by-migration` | 5 | inherited but deliberately changed; must differ from upstream — a declared file that is byte-identical FAILS |
 | `:removed-by-migration` | 11 | inherited but deliberately removed; must be absent here and present upstream — a declared file that is still tracked FAILS |
 
 The 200 remaining inherited blobs match upstream path-for-path and SHA-for-SHA.
